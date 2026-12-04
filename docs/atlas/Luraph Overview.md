@@ -2,16 +2,16 @@
 tags: [atlas, luraph]
 created: 2025-11-22
 ---
-# Luraph (lura.ph) — the dominant Roblox obfuscator, v1 → v15.1+
+# Luraph (lura.ph)
 
-by memcorrupt. STILL ACTIVELY BOTH WAYS (sample spread 2021→2025). The single
-most-targeted obfuscator → dedicated vault section: [[10 Luraph Deep Dive/Luraph Deep Dive MOC]].
+Dominant Roblox obfuscator, v1 → v15.1+ by memcorrupt.
 
-## Empirical tells (from corpus, 2025-11-22)
-- Header comments (two eras):
-  - v1–v10.2: `-- This file was generated using Luraph Obfuscator vX.Y by memcorrupt`
-  - v14+: `-- This file was protected using Luraph Obfuscator vX.Y [https://lura.ph/]`
-- VM handler style: `function(wB_)` / similar short param names
+## Detection
+- v1–v13: `-- This file was generated using Luraph Obfuscator vX.Y by memcorrupt`
+- v14+: `-- This file was protected using Luraph Obfuscator vX.Y [https://lura.ph/]`
+- VM handler style: `function(wB_)` short params
 - Hex constants with underscores: `0X1__2`
 
-See Detector regex cheatsheet and Luraph deep-dive notes for full pipeline.
+## Notes
+VM-based. Highest priority fingerprint (100).
+See deobfuscators/luraph/ for pipeline (stub until implemented).
