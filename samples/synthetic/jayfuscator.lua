@@ -1,0 +1,2 @@
+-- JayFuscator
+print("jf")
