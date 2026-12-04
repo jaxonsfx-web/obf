@@ -1,333 +1,44 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-04",
   "description": "Lua/Luau obfuscator fingerprint signatures for auto-detection",
   "families": [
-    {
-      "id": "luraph",
-      "name": "Luraph",
-      "aliases": ["Lura.ph", "memcorrupt"],
-      "priority": 100,
-      "patterns": [
-        {"type": "regex", "pattern": "-- This file was generated using Luraph Obfuscator v\\d[\\d.]* by memcorrupt", "confidence": 0.99, "notes": "Luraph <=v13 banner"},
-        {"type": "regex", "pattern": "-- This file was protected using Luraph Obfuscator v\\d[\\d.]* \\[https://lura\\.ph/\\]", "confidence": 0.99, "notes": "Luraph v14+ banner"}
-      ],
-      "deobfuscator": "deobfuscators/luraph",
-      "vm": true,
-      "docs": "docs/atlas/Luraph Overview.md"
-    },
-    {
-      "id": "moonsec",
-      "name": "MoonSec",
-      "aliases": ["MoonSec V3"],
-      "priority": 95,
-      "patterns": [
-        {"type": "regex", "pattern": "\\(\\[\\[This file was protected with MoonSec V3\\]\\]\\):gsub", "confidence": 0.99},
-        {"type": "regex", "pattern": "MoonSec V3", "confidence": 0.85}
-      ],
-      "deobfuscator": "deobfuscators/moonsec",
-      "vm": true,
-      "docs": "docs/atlas/MoonSec (V3).md"
-    },
-    {
-      "id": "prometheus",
-      "name": "Prometheus",
-      "priority": 90,
-      "patterns": [
-        {"type": "contains", "pattern": "Prometheus", "confidence": 0.7},
-        {"type": "regex", "pattern": "return\\(function", "confidence": 0.4}
-      ],
-      "deobfuscator": "deobfuscators/prometheus",
-      "vm": true,
-      "docs": "docs/atlas/Prometheus.md"
-    },
-    {
-      "id": "psu",
-      "name": "PSU",
-      "aliases": ["Perspective Script Utility"],
-      "priority": 90,
-      "patterns": [
-        {"type": "regex", "pattern": "obfuscated using PSU Obfuscator \\d[\\d.A]*", "confidence": 0.99}
-      ],
-      "deobfuscator": "deobfuscators/psu",
-      "vm": true,
-      "docs": "docs/atlas/PSU (Perspective Script Utility).md"
-    },
-    {
-      "id": "ironbrew",
-      "name": "IronBrew",
-      "aliases": ["IronBrew1", "IronBrew3"],
-      "priority": 88,
-      "patterns": [
-        {"type": "regex", "pattern": "ironbrew1 free", "confidence": 0.95},
-        {"type": "regex", "pattern": "ironbrew3:tm:", "confidence": 0.95}
-      ],
-      "deobfuscator": "deobfuscators/ironbrew",
-      "vm": true,
-      "docs": "docs/atlas/IronBrew (1-2-3).md"
-    },
-    {
-      "id": "synapsexen",
-      "name": "SynapseXen",
-      "priority": 85,
-      "patterns": [
-        {"type": "regex", "pattern": "local SynapseXen_\\w+=select", "confidence": 0.95}
-      ],
-      "deobfuscator": "deobfuscators/synapsexen",
-      "vm": true,
-      "docs": "docs/atlas/SynapseXen.md"
-    },
-    {
-      "id": "moonveil",
-      "name": "MoonVeil",
-      "priority": 85,
-      "patterns": [
-        {"type": "regex", "pattern": "MoonVeil Obfuscator v\\d", "confidence": 0.98}
-      ],
-      "deobfuscator": "deobfuscators/moonveil",
-      "vm": false,
-      "docs": "docs/atlas/MoonVeil.md"
-    },
-    {
-      "id": "azt",
-      "name": "AZT",
-      "priority": 85,
-      "patterns": [{"type": "contains", "pattern": "AZT", "confidence": 0.6}],
-      "deobfuscator": "deobfuscators/azt",
-      "vm": true,
-      "docs": "docs/atlas/AZT.md"
-    },
-    {
-      "id": "antilua",
-      "name": "AntiLua",
-      "priority": 85,
-      "patterns": [{"type": "contains", "pattern": "AntiLua", "confidence": 0.7}],
-      "deobfuscator": "deobfuscators/antilua",
-      "vm": true,
-      "docs": "docs/atlas/AntiLua.md"
-    },
-    {
-      "id": "xhider",
-      "name": "XHider",
-      "priority": 80,
-      "patterns": [{"type": "contains", "pattern": "XHider", "confidence": 0.7}],
-      "deobfuscator": "deobfuscators/xhider",
-      "vm": true,
-      "docs": "docs/atlas/XHider.md"
-    },
-    {
-      "id": "xring",
-      "name": "Xring",
-      "priority": 80,
-      "patterns": [{"type": "contains", "pattern": "Xring", "confidence": 0.7}],
-      "deobfuscator": "deobfuscators/xring",
-      "vm": true,
-      "docs": "docs/atlas/Xring.md"
-    },
-    {
-      "id": "luaq",
-      "name": "Luaq",
-      "priority": 82,
-      "patterns": [
-        {"type": "contains", "pattern": "_vmpdata", "confidence": 0.75},
-        {"type": "contains", "pattern": "Luaq", "confidence": 0.65}
-      ],
-      "deobfuscator": "deobfuscators/luaq",
-      "vm": true,
-      "docs": "docs/atlas/Luaq.md"
-    },
-    {
-      "id": "asteria",
-      "name": "Asteria",
-      "priority": 80,
-      "patterns": [{"type": "regex", "pattern": "obfuscated by Asteria v[\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/asteria",
-      "vm": false,
-      "docs": "docs/atlas/Asteria.md"
-    },
-    {
-      "id": "77fuscator",
-      "name": "77fuscator",
-      "priority": 75,
-      "patterns": [{"type": "regex", "pattern": "\\[\\[77fuscator [\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/77fuscator",
-      "vm": false,
-      "docs": "docs/atlas/77fuscator.md"
-    },
-    {
-      "id": "boronide",
-      "name": "Boronide",
-      "aliases": ["herrtt"],
-      "priority": 75,
-      "patterns": [{"type": "regex", "pattern": "herrtt'?s obfuscator, v[\\d.]+", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/boronide",
-      "vm": false,
-      "docs": "docs/atlas/Boronide (herrtt).md"
-    },
-    {
-      "id": "hercules",
-      "name": "Hercules",
-      "priority": 75,
-      "patterns": [{"type": "regex", "pattern": "Obfuscated by Hercules v[\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/hercules",
-      "vm": false,
-      "docs": "docs/atlas/Hercules.md"
-    },
-    {
-      "id": "wynfuscate",
-      "name": "wYnFuscate",
-      "priority": 75,
-      "patterns": [{"type": "regex", "pattern": "Protected by wYnFuscate", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/wynfuscate",
-      "vm": false,
-      "docs": "docs/atlas/wYnFuscate.md"
-    },
-    {
-      "id": "centurion",
-      "name": "Centurion",
-      "priority": 75,
-      "patterns": [
-        {"type": "regex", "pattern": "return select\\(2, ?\"Centurion v[\\d.]+\"", "confidence": 0.98},
-        {"type": "contains", "pattern": "centurion.best", "confidence": 0.9}
-      ],
-      "deobfuscator": "deobfuscators/centurion",
-      "vm": false,
-      "luau": true,
-      "docs": "docs/atlas/Centurion.md"
-    },
-    {
-      "id": "buluark",
-      "name": "Buluark",
-      "priority": 75,
-      "patterns": [
-        {"type": "contains", "pattern": "BULUARK3", "confidence": 0.95},
-        {"type": "contains", "pattern": "dsc.gg/obfuscation", "confidence": 0.7}
-      ],
-      "deobfuscator": "deobfuscators/buluark",
-      "vm": false,
-      "docs": "docs/atlas/Buluark.md"
-    },
-    {
-      "id": "galactic",
-      "name": "Galactic",
-      "priority": 75,
-      "patterns": [{"type": "regex", "pattern": "Galactic Protection v[\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/galactic",
-      "vm": false,
-      "docs": "docs/atlas/Galactic.md"
-    },
-    {
-      "id": "obscura",
-      "name": "Obscura",
-      "priority": 75,
-      "patterns": [{"type": "contains", "pattern": "Obscura VM", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/obscura",
-      "vm": true,
-      "docs": "docs/atlas/Obscura.md"
-    },
-    {
-      "id": "luast",
-      "name": "Luast",
-      "priority": 75,
-      "patterns": [
-        {"type": "regex", "pattern": "luast v[\\d.]+", "confidence": 0.95},
-        {"type": "regex", "pattern": "LuaST V[\\d.]+", "confidence": 0.95}
-      ],
-      "deobfuscator": "deobfuscators/luast",
-      "vm": true,
-      "docs": "docs/atlas/Luast.md"
-    },
-    {
-      "id": "wearedevs",
-      "name": "WeareDevs",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "https://wearedevs\\.net/obfuscator", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/wearedevs",
-      "vm": false,
-      "docs": "docs/atlas/WeareDevs.md"
-    },
-    {
-      "id": "catph",
-      "name": "Catph",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "Protected By Catph V[\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/catph",
-      "vm": false,
-      "docs": "docs/atlas/Catph.md"
-    },
-    {
-      "id": "dexfuscator",
-      "name": "Dexfuscator",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "protected using Dexfuscator v\\d", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/dexfuscator",
-      "vm": false,
-      "docs": "docs/atlas/Dexfuscator.md"
-    },
-    {
-      "id": "goofyscator",
-      "name": "Goofyscator",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "protected by goofyscator V\\d", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/goofyscator",
-      "vm": false,
-      "docs": "docs/atlas/Goofyscator.md"
-    },
-    {
-      "id": "realvux",
-      "name": "RealVuxObfuscate",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "// Obfuscated Using RealVuxObfuscate V[\\d.]+", "confidence": 0.98}],
-      "deobfuscator": "deobfuscators/realvux",
-      "vm": false,
-      "docs": "docs/atlas/RealVuxObfuscate.md"
-    },
-    {
-      "id": "leakd",
-      "name": "LeakD",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "LeakD V[\\d.]+", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/leakd",
-      "vm": false,
-      "docs": "docs/atlas/LeakD.md"
-    },
-    {
-      "id": "ligtray",
-      "name": "Ligtray",
-      "aliases": ["Lightray"],
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "Lightray v\\d", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/ligtray",
-      "vm": false,
-      "docs": "docs/atlas/Ligtray.md"
-    },
-    {
-      "id": "lunr",
-      "name": "Lunr",
-      "priority": 70,
-      "patterns": [{"type": "regex", "pattern": "Lunr v[\\d.]+", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/lunr",
-      "vm": false,
-      "docs": "docs/atlas/Lunr.md"
-    },
-    {
-      "id": "lot",
-      "name": "LOT",
-      "priority": 75,
-      "patterns": [{"type": "contains", "pattern": "lotlua.up.railway.app", "confidence": 0.95}],
-      "deobfuscator": "deobfuscators/lot",
-      "vm": false,
-      "luau": true,
-      "docs": "docs/atlas/LOT.md"
-    },
-    {
-      "id": "jayfuscator",
-      "name": "JayFuscator",
-      "priority": 70,
-      "patterns": [{"type": "contains", "pattern": "JayFuscator", "confidence": 0.9}],
-      "deobfuscator": "deobfuscators/jayfuscator",
-      "vm": false,
-      "docs": "docs/atlas/JayFuscator.md"
-    }
+    {"id": "luraph", "name": "Luraph", "priority": 100, "patterns": [{"type": "regex", "pattern": "-- This file was generated using Luraph Obfuscator v\\d[\\d.]* by memcorrupt", "confidence": 0.99}, {"type": "regex", "pattern": "-- This file was protected using Luraph Obfuscator v\\d[\\d.]* \\[https://lura\\.ph/\\]", "confidence": 0.99}], "deobfuscator": "deobfuscators/luraph", "vm": true, "docs": "docs/atlas/Luraph Overview.md"},
+    {"id": "moonsec", "name": "MoonSec", "priority": 95, "patterns": [{"type": "regex", "pattern": "\\(\\[\\[This file was protected with MoonSec V3\\]\\]\\):gsub", "confidence": 0.99}, {"type": "regex", "pattern": "MoonSec V3", "confidence": 0.85}], "deobfuscator": "deobfuscators/moonsec", "vm": true, "docs": "docs/atlas/MoonSec (V3).md"},
+    {"id": "prometheus", "name": "Prometheus", "priority": 90, "patterns": [{"type": "contains", "pattern": "Prometheus", "confidence": 0.7}, {"type": "regex", "pattern": "return\\(function", "confidence": 0.4}], "deobfuscator": "deobfuscators/prometheus", "vm": true, "docs": "docs/atlas/Prometheus.md"},
+    {"id": "psu", "name": "PSU", "priority": 90, "patterns": [{"type": "regex", "pattern": "obfuscated using PSU Obfuscator \\d[\\d.A]*", "confidence": 0.99}], "deobfuscator": "deobfuscators/psu", "vm": true, "docs": "docs/atlas/PSU (Perspective Script Utility).md"},
+    {"id": "ironbrew", "name": "IronBrew", "priority": 88, "patterns": [{"type": "regex", "pattern": "ironbrew1 free", "confidence": 0.95}, {"type": "regex", "pattern": "ironbrew3:tm:", "confidence": 0.95}], "deobfuscator": "deobfuscators/ironbrew", "vm": true, "docs": "docs/atlas/IronBrew (1-2-3).md"},
+    {"id": "synapsexen", "name": "SynapseXen", "priority": 85, "patterns": [{"type": "regex", "pattern": "local SynapseXen_\\w+=select", "confidence": 0.95}], "deobfuscator": "deobfuscators/synapsexen", "vm": true, "docs": "docs/atlas/SynapseXen.md"},
+    {"id": "moonveil", "name": "MoonVeil", "priority": 85, "patterns": [{"type": "regex", "pattern": "MoonVeil Obfuscator v\\d", "confidence": 0.98}], "deobfuscator": "deobfuscators/moonveil", "vm": false, "docs": "docs/atlas/MoonVeil.md"},
+    {"id": "azt", "name": "AZT", "priority": 85, "patterns": [{"type": "contains", "pattern": "AZT", "confidence": 0.6}], "deobfuscator": "deobfuscators/azt", "vm": true, "docs": "docs/atlas/AZT.md"},
+    {"id": "antilua", "name": "AntiLua", "priority": 85, "patterns": [{"type": "contains", "pattern": "AntiLua", "confidence": 0.7}], "deobfuscator": "deobfuscators/antilua", "vm": true, "docs": "docs/atlas/AntiLua.md"},
+    {"id": "xhider", "name": "XHider", "priority": 80, "patterns": [{"type": "contains", "pattern": "XHider", "confidence": 0.7}], "deobfuscator": "deobfuscators/xhider", "vm": true, "docs": "docs/atlas/XHider.md"},
+    {"id": "xring", "name": "Xring", "priority": 80, "patterns": [{"type": "contains", "pattern": "Xring", "confidence": 0.7}], "deobfuscator": "deobfuscators/xring", "vm": true, "docs": "docs/atlas/Xring.md"},
+    {"id": "luaq", "name": "Luaq", "priority": 82, "patterns": [{"type": "contains", "pattern": "_vmpdata", "confidence": 0.75}, {"type": "contains", "pattern": "Luaq", "confidence": 0.65}], "deobfuscator": "deobfuscators/luaq", "vm": true, "docs": "docs/atlas/Luaq.md"},
+    {"id": "asteria", "name": "Asteria", "priority": 80, "patterns": [{"type": "regex", "pattern": "obfuscated by Asteria v[\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/asteria", "vm": false, "docs": "docs/atlas/Asteria.md"},
+    {"id": "77fuscator", "name": "77fuscator", "priority": 75, "patterns": [{"type": "regex", "pattern": "\\[\\[77fuscator [\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/77fuscator", "vm": false, "docs": "docs/atlas/77fuscator.md"},
+    {"id": "boronide", "name": "Boronide", "priority": 75, "patterns": [{"type": "regex", "pattern": "herrtt'?s obfuscator, v[\\d.]+", "confidence": 0.95}], "deobfuscator": "deobfuscators/boronide", "vm": false, "docs": "docs/atlas/Boronide (herrtt).md"},
+    {"id": "hercules", "name": "Hercules", "priority": 75, "patterns": [{"type": "regex", "pattern": "Obfuscated by Hercules v[\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/hercules", "vm": false, "docs": "docs/atlas/Hercules.md"},
+    {"id": "wynfuscate", "name": "wYnFuscate", "priority": 75, "patterns": [{"type": "regex", "pattern": "Protected by wYnFuscate", "confidence": 0.98}], "deobfuscator": "deobfuscators/wynfuscate", "vm": false, "docs": "docs/atlas/wYnFuscate.md"},
+    {"id": "luaobfuscator", "name": "LuaObfuscator", "priority": 70, "patterns": [{"type": "regex", "pattern": "obfuscated @ discord\\.gg/jZ9v5ME6eU", "confidence": 0.95}], "deobfuscator": "deobfuscators/luaobfuscator", "vm": false, "docs": "docs/atlas/LuaObfuscator (Paragon-Chaotic).md"},
+    {"id": "lps", "name": "LPS", "priority": 70, "patterns": [{"type": "regex", "pattern": "return\\(function\\(a,b,b,b,", "confidence": 0.8}], "deobfuscator": "deobfuscators/lps", "vm": false, "docs": "docs/atlas/LPS.md"},
+    {"id": "catph", "name": "Catph", "priority": 70, "patterns": [{"type": "regex", "pattern": "Protected By Catph V[\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/catph", "vm": false, "docs": "docs/atlas/Catph.md"},
+    {"id": "dexfuscator", "name": "Dexfuscator", "priority": 70, "patterns": [{"type": "regex", "pattern": "protected using Dexfuscator v\\d", "confidence": 0.98}], "deobfuscator": "deobfuscators/dexfuscator", "vm": false, "docs": "docs/atlas/Dexfuscator.md"},
+    {"id": "goofyscator", "name": "Goofyscator", "priority": 70, "patterns": [{"type": "regex", "pattern": "protected by goofyscator V\\d", "confidence": 0.98}], "deobfuscator": "deobfuscators/goofyscator", "vm": false, "docs": "docs/atlas/Goofyscator.md"},
+    {"id": "realvux", "name": "RealVuxObfuscate", "priority": 70, "patterns": [{"type": "regex", "pattern": "// Obfuscated Using RealVuxObfuscate V[\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/realvux", "vm": false, "docs": "docs/atlas/RealVuxObfuscate.md"},
+    {"id": "wearedevs", "name": "WeareDevs", "priority": 70, "patterns": [{"type": "regex", "pattern": "https://wearedevs\\.net/obfuscator", "confidence": 0.95}], "deobfuscator": "deobfuscators/wearedevs", "vm": false, "docs": "docs/atlas/WeareDevs.md"},
+    {"id": "centurion", "name": "Centurion", "priority": 75, "patterns": [{"type": "regex", "pattern": "return select\\(2, ?\"Centurion v[\\d.]+\"", "confidence": 0.98}, {"type": "contains", "pattern": "centurion.best", "confidence": 0.9}], "deobfuscator": "deobfuscators/centurion", "vm": false, "luau": true, "docs": "docs/atlas/Centurion.md"},
+    {"id": "buluark", "name": "Buluark", "priority": 75, "patterns": [{"type": "contains", "pattern": "BULUARK3", "confidence": 0.95}, {"type": "contains", "pattern": "dsc.gg/obfuscation", "confidence": 0.7}], "deobfuscator": "deobfuscators/buluark", "vm": false, "docs": "docs/atlas/Buluark.md"},
+    {"id": "galactic", "name": "Galactic", "priority": 75, "patterns": [{"type": "regex", "pattern": "Galactic Protection v[\\d.]+", "confidence": 0.98}], "deobfuscator": "deobfuscators/galactic", "vm": false, "docs": "docs/atlas/Galactic.md"},
+    {"id": "jayfuscator", "name": "JayFuscator", "priority": 70, "patterns": [{"type": "contains", "pattern": "JayFuscator", "confidence": 0.9}], "deobfuscator": "deobfuscators/jayfuscator", "vm": false, "docs": "docs/atlas/JayFuscator.md"},
+    {"id": "leakd", "name": "LeakD", "priority": 70, "patterns": [{"type": "regex", "pattern": "LeakD V[\\d.]+", "confidence": 0.95}], "deobfuscator": "deobfuscators/leakd", "vm": false, "docs": "docs/atlas/LeakD.md"},
+    {"id": "ligtray", "name": "Ligtray", "priority": 70, "patterns": [{"type": "regex", "pattern": "Lightray v\\d", "confidence": 0.95}], "deobfuscator": "deobfuscators/ligtray", "vm": false, "docs": "docs/atlas/Ligtray.md"},
+    {"id": "obscura", "name": "Obscura", "priority": 75, "patterns": [{"type": "contains", "pattern": "Obscura VM", "confidence": 0.95}], "deobfuscator": "deobfuscators/obscura", "vm": true, "docs": "docs/atlas/Obscura.md"},
+    {"id": "lot", "name": "LOT", "priority": 75, "patterns": [{"type": "contains", "pattern": "lotlua.up.railway.app", "confidence": 0.95}], "deobfuscator": "deobfuscators/lot", "vm": false, "luau": true, "docs": "docs/atlas/LOT.md"},
+    {"id": "luast", "name": "Luast", "priority": 75, "patterns": [{"type": "regex", "pattern": "luast v[\\d.]+", "confidence": 0.95}, {"type": "regex", "pattern": "LuaST V[\\d.]+", "confidence": 0.95}], "deobfuscator": "deobfuscators/luast", "vm": true, "docs": "docs/atlas/Luast.md"},
+    {"id": "lunr", "name": "Lunr", "priority": 70, "patterns": [{"type": "regex", "pattern": "Lunr v[\\d.]+", "confidence": 0.95}], "deobfuscator": "deobfuscators/lunr", "vm": false, "docs": "docs/atlas/Lunr.md"},
+    {"id": "2hbj", "name": "2hbj", "priority": 70, "patterns": [{"type": "contains", "pattern": "2hbj", "confidence": 0.7}], "deobfuscator": "deobfuscators/2hbj", "vm": false, "docs": "docs/atlas/2hbj.md"},
+    {"id": "dihware", "name": "Dihware Oblivion", "priority": 68, "patterns": [{"type": "contains", "pattern": "Dihware", "confidence": 0.85}], "deobfuscator": "deobfuscators/dihware", "vm": false, "docs": "docs/atlas/Dihware Oblivion.md"},
+    {"id": "devlyx", "name": "Devlyx", "priority": 65, "patterns": [{"type": "contains", "pattern": "Devlyx", "confidence": 0.85}], "deobfuscator": "deobfuscators/devlyx", "vm": false, "docs": "docs/atlas/Devlyx.md"}
   ]
 }
