@@ -1,0 +1,2 @@
+-- Xring protected
+print("xr")

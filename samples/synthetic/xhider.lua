@@ -1,0 +1,2 @@
+-- XHider protected
+print("xh")
