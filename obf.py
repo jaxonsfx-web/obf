@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-obf — Lua / Luau obfuscator detect + deobfuscate CLI
+obf — Lua / Luau obfuscator detect + deobfuscate toolkit
 
-Commands:
-  detect   Identify the obfuscator family
-  deobf    Detect, then run the matching deobfuscator plugin
-  list     List known families from signatures.json
+Interactive menu (default):
+  python obf.py
+  python menu.py
 
-Examples:
+  [1] Deobfuscator  — attach file → detect → deobfuscate
+  [2] Get Source    — URL / loadstring / file → save source
+
+CLI commands:
   python obf.py detect script.lua
   python obf.py deobf script.lua -o cleaned.lua
-  python obf.py deobf script.lua --family luraph
   python obf.py list
 """
 
@@ -173,6 +174,11 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
+    # No args → interactive menu
+    if len(sys.argv) == 1:
+        from menu import main as menu_main
+        return menu_main()
+
     parser = argparse.ArgumentParser(
         prog="obf",
         description="Lua/Luau obfuscator detection and deobfuscation toolkit",
