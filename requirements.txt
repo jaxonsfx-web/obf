@@ -1,0 +1,2 @@
+# obf toolkit — standard library only for core detect/deobf
+# Optional future deps can be listed here
